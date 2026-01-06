@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bézier Eğrisi Animasyonu</title>
+  <style>
+    canvas {
+      border: 1px solid black;
+      display: block;
+      margin: 20px auto;
+    }
+    .controls {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .slider-container {
+      margin: 10px 0;
+    }
+    .slider-label {
+      display: inline-block;
+      width: 150px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bezierCanvas" width="800" height="600"></canvas>
+  <div class="controls">
+    <button id="play">Oynat</button>
+    <button id="pause">Durdur</button>
+    <button id="reset">Sıfırla</button>
+    <div id="distance">Toplam Mesafe: 0 px</div>
+
+    <div class="slider-container">
+      <span class="slider-label">Rüzgar Hızı:</span>
+      <input type="range" id="windSpeed" min="0" max="5" step="0.1" value="0">
+      <span id="windSpeedDisplay">0</span>
+    </div>
+    <div class="slider-container">
+      <span class="slider-label">Rüzgar Yönü (°):</span>
+      <input type="range" id="windDirection" min="0" max="360" step="1" value="0">
+      <span id="windDirectionDisplay">0</span>
+    </div>
+    <div class="slider-container">
+      <span class="slider-label">Yerçekimi:</span>
+      <input type="range" id="gravity" min="0" max="5" step="0.1" value="0">
+      <span id="gravityDisplay">0</span>
+    </div>
+    <div class="slider-container">
+      <span class="slider-label">Sürtünme Kuvveti:</span>
+      <input type="range" id="friction" min="0" max="0.2" step="0.01" value="0.05">
+      <span id="frictionValue">0.05</span>
+    </div>
+    <button id="resetForces">Kuvvetleri Sıfırla</button>
+  </div>
+  <script src="bezier.js"></script>
+</body>
+</html>
